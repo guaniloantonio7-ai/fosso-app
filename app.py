@@ -359,8 +359,8 @@ if vista == "ADMIN_SEDES" and es_gerencia:
     with col_add:
         with st.form("form_nueva_sede", clear_on_submit=True):
             st.markdown("#### ➕ Agregar Nueva Operación o Fundo")
-            nueva_op = st.text_input("Nombre de la Operación (ej. UNIFRUTTI, CAMPOSOL):").strip().upper()
-            nuevo_fundo = st.text_input("Nombre del Fundo / Sede (ej. Bomarea, Chao, Sede Principal):").strip()
+            nueva_op = st.text_input("Nombre de la Operación:").strip().upper()
+            nuevo_fundo = st.text_input("Nombre del Fundo / Sede:").strip()
             clave_op = st.text_input("Contraseña para el Administrador de esta Operación:", value="Fosso2026*")
             logo_nuevo = st.file_uploader("🖼️ Subir Logo de la Operación / Fundo (PNG o JPG):", type=["png", "jpg", "jpeg"])
 
@@ -369,7 +369,6 @@ if vista == "ADMIN_SEDES" and es_gerencia:
                     ruta_logo_guardada = db.guardar_logo_sede(logo_nuevo, nueva_op)
                     conn = db.get_connection()
                     cur = conn.cursor()
-                    # Si ya existía la operación, heredamos su logo si no subieron uno nuevo
                     if not ruta_logo_guardada:
                         cur.execute("SELECT ruta_logo FROM sedes_operaciones WHERE operacion = ? AND ruta_logo != '' LIMIT 1", (nueva_op,))
                         prev = cur.fetchone()
@@ -385,7 +384,6 @@ if vista == "ADMIN_SEDES" and es_gerencia:
                             ruta_logo = CASE WHEN excluded.ruta_logo != '' THEN excluded.ruta_logo ELSE sedes_operaciones.ruta_logo END
                     """, (nueva_op, nuevo_fundo, ruta_logo_guardada, clave_op.strip()))
 
-                    # Sincronizar la misma clave para todos los fundos de esa misma operación
                     cur.execute("UPDATE sedes_operaciones SET clave_admin = ? WHERE operacion = ?", (clave_op.strip(), nueva_op))
                     conn.commit()
                     conn.close()
