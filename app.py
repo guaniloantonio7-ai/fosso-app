@@ -7,6 +7,7 @@ import database as db
 import auth
 import pdf_generator as pdf_gen
 
+importlib.reload(auth)
 importlib.reload(pdf_gen)
 
 URL_ICONO_RAW = "https://raw.githubusercontent.com/guaniloantonio7-ai/fosso-app/main/assets/icono_app.png"
