@@ -58,7 +58,7 @@ def login_ui():
                 else:
                     st.warning("No hay operaciones registradas. Contacte a Gerencia.")
 
-            nombre_usuario = st.text_input("Nombre y Apellido:", placeholder="Ej. Ing. Antonio Guanilo")
+            nombre_usuario = st.text_input("Nombre y Apellido:", placeholder="Usuario")
             clave_ingresada = st.text_input("Contraseña:", type="password", placeholder="Ingrese su clave de acceso")
 
             if st.button("Ingresar a la Plataforma", use_container_width=True):
@@ -76,7 +76,7 @@ def login_ui():
                             "es_liderazgo": (cargo_sel == "GERENCIA"),
                             "puede_eliminar": True,
                             "ver_dashboard": True,
-                            "operacion_asignada": None  # Acceso global
+                            "operacion_asignada": None
                         }
                         st.rerun()
                     else:
